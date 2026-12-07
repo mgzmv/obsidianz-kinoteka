@@ -417,29 +417,35 @@ class ObsidianzKinotekaPlugin extends Plugin {
     const injectBaseButtons = () => {
       const toolbars = document.querySelectorAll(".bases-toolbar");
       toolbars.forEach((tb) => {
-        if (tb.querySelector(".kinoteka-hdrezka-toolbar-btn")) return;
+        const existingBtn = tb.querySelector(".kinoteka-hdrezka-toolbar-btn");
         const leafEl = tb.closest(".workspace-leaf-content");
         const embedEl = tb.closest(".internal-embed");
-        const titleText =
-          (leafEl?.querySelector(".view-header-title")?.textContent || "") +
-          " " +
-          (embedEl?.getAttribute("src") || "");
-        if (
-          titleText.toLowerCase().includes("кино") ||
-          titleText.toLowerCase().includes("фильм") ||
-          titleText.toLowerCase().includes("movie")
-        ) {
-          const btn = document.createElement("div");
-          btn.className = "bases-toolbar-item kinoteka-hdrezka-toolbar-btn";
-          btn.textContent = "🎬 + HDRezka";
-          btn.title = "Найти и добавить фильм или сериал из HDRezka";
-          btn.addEventListener("click", (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            new AddMovieModal(this.app, this).open();
-          });
-          tb.appendChild(btn);
+        const titleText = (
+          embedEl
+            ? embedEl.getAttribute("src") || ""
+            : leafEl?.querySelector(".view-header-title")?.textContent || ""
+        ).toLowerCase();
+        const isMovieBase =
+          titleText.includes("кино") ||
+          titleText.includes("фильм") ||
+          titleText.includes("movie");
+
+        if (!isMovieBase) {
+          if (existingBtn) existingBtn.remove();
+          return;
         }
+        if (existingBtn) return;
+
+        const btn = document.createElement("div");
+        btn.className = "bases-toolbar-item kinoteka-hdrezka-toolbar-btn";
+        btn.textContent = "🎬 + HDRezka";
+        btn.title = "Найти и добавить фильм или сериал из HDRezka";
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          new AddMovieModal(this.app, this).open();
+        });
+        tb.appendChild(btn);
       });
     };
 

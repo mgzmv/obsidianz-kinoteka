@@ -1,7 +1,7 @@
 {
   "id": "obsidianz-kinoteka",
   "name": "Obsidianz Кинотека (HDRezka + IMDb)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.5.0",
   "description": "Отдельный модуль Кинотеки: живой поиск фильмов и сериалов по HDRezka с автоподгрузкой рейтинга IMDb, постеров и описаний (Desktop + iOS).",
   "author": "Alisher",
