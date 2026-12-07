@@ -1,0 +1,135 @@
+.kinoteka-movie-modal {
+  max-width: 600px;
+}
+
+.kinoteka-search-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.kinoteka-search-input {
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 1em;
+  border-radius: 8px;
+}
+
+.kinoteka-results-list {
+  max-height: 250px;
+  overflow-y: auto;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  margin-bottom: 14px;
+  background: var(--background-secondary);
+}
+
+.kinoteka-result-item {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.14s ease;
+}
+
+.kinoteka-result-item:last-child {
+  border-bottom: none;
+}
+
+.kinoteka-result-item:hover,
+.kinoteka-result-item.is-selected {
+  background-color: var(--background-modifier-hover);
+}
+
+.kinoteka-result-item.is-selected {
+  border-left: 3px solid var(--interactive-accent);
+}
+
+.kinoteka-result-title {
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.kinoteka-result-sub {
+  font-size: 0.84em;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.kinoteka-imdb-badge {
+  font-size: 0.82em;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+  white-space: nowrap;
+}
+
+.kinoteka-selected-box {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  margin-bottom: 12px;
+}
+
+.kinoteka-rating-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 14px 0;
+}
+
+.kinoteka-rating-btn {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kinoteka-rating-btn.is-active {
+  background-color: var(--interactive-accent) !important;
+  color: var(--text-on-accent) !important;
+  box-shadow: 0 0 12px rgba(46, 178, 255, 0.45);
+}
+
+.kinoteka-form-section {
+  padding-top: 8px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.kinoteka-review-area {
+  width: 100%;
+  min-height: 70px;
+  margin-top: 6px;
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.kinoteka-hdrezka-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.86em;
+  cursor: pointer;
+  background: linear-gradient(180deg, #3ec2ff 0%, #0d7be8 100%);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(46, 182, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  white-space: nowrap;
+}
+
+.kinoteka-hdrezka-toolbar-btn:hover {
+  filter: brightness(1.1);
+}
